@@ -1,6 +1,6 @@
 package com.example.poc.hub.web;
 
-import com.example.poc.hub.service.EmployeeAggregationService;
+import com.example.poc.hub.service.AuditedGatewayService;
 import com.example.poc.hub.web.HubDtos.EmployeeAggregateResponse;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
@@ -15,10 +15,10 @@ import reactor.core.publisher.Mono;
 @RequiredArgsConstructor
 public class EmployeeController {
 
-  private final EmployeeAggregationService aggregationService;
+  private final AuditedGatewayService auditedGatewayService;
 
   @GetMapping("/{id}")
   public Mono<EmployeeAggregateResponse> getEmployee(@PathVariable UUID id) {
-    return aggregationService.getEmployee(id);
+    return auditedGatewayService.getEmployee(id);
   }
 }

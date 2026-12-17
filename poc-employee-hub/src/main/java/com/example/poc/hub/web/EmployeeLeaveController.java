@@ -1,7 +1,7 @@
 package com.example.poc.hub.web;
 
 import com.example.poc.hub.client.DownstreamDtos.LeaveResponse;
-import com.example.poc.hub.service.EmployeeLeaveOrchestrationService;
+import com.example.poc.hub.service.AuditedGatewayService;
 import com.example.poc.hub.web.HubDtos.CreateEmployeeLeaveRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -18,11 +18,11 @@ import reactor.core.publisher.Mono;
 @RequiredArgsConstructor
 public class EmployeeLeaveController {
 
-  private final EmployeeLeaveOrchestrationService leaveOrchestrationService;
+  private final AuditedGatewayService auditedGatewayService;
 
   @PostMapping
   @ResponseStatus(HttpStatus.CREATED)
   public Mono<LeaveResponse> create(@Valid @RequestBody CreateEmployeeLeaveRequest request) {
-    return leaveOrchestrationService.createLeave(request);
+    return auditedGatewayService.createLeave(request);
   }
 }

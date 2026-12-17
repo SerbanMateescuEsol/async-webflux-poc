@@ -70,3 +70,6 @@ credentials.json
 .jacoco/
 coverage/
 *.exec
+
+# Docker local overrides
+docker-compose.override.yml
