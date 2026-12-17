@@ -1,0 +1,12 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: poc-employee-hub
+
+hub:
+  services:
+    human-resources-base-url: http://localhost:8081
+    project-management-base-url: http://localhost:8082
+    employee-leaves-base-url: http://localhost:8083
